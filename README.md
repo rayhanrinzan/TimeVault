@@ -1,6 +1,6 @@
-# FloTime
+# clockedin
 
-FloTime is a SwiftUI starter app for periodic productivity check-ins. It asks the user what they have been working on, captures a short note plus a 1-10 productivity rating, and visualizes that data across the day.
+clockedin is a SwiftUI productivity app for periodic check-ins. It asks what the user has been working on, captures a short note plus a 1-10 productivity rating, and visualizes that data across the day.
 
 ## Product shape
 
@@ -11,18 +11,18 @@ FloTime is a SwiftUI starter app for periodic productivity check-ins. It asks th
 - Daily graph and calendar-driven review.
 - EventKit integration to mute reminders during selected calendar events.
 - Post-event nudge asking whether the user wants to log that event.
-- Orange and white theme.
+- Green and white theme based on the clockedin brand.
 
 ## Open in Xcode
 
-1. Open [FloTime.xcodeproj](./FloTime.xcodeproj) in Xcode.
+1. Open [ClockedIn.xcodeproj](./ClockedIn.xcodeproj) in Xcode.
 2. Choose your Apple developer team in the Signing settings.
-3. If you want a custom bundle ID, change `com.rayhanrinzan.flotime`.
+3. If you want a custom bundle ID, change `com.rayhanrinzan.clockedin`.
 4. Run the app on an iPhone or simulator with iOS 17 or later.
 
 ## Included project pieces
 
-- `FloTime.xcodeproj` with a basic iOS app target.
+- `ClockedIn.xcodeproj` with a basic iOS app target.
 - `Resources/Info.plist` with the calendar permission string and Google Sign-In placeholders.
 - `Resources/Assets.xcassets` for accent color and app icon placeholders.
 - Notification routing so tapping a check-in or event follow-up can open a prefilled log sheet.
@@ -32,7 +32,7 @@ FloTime is a SwiftUI starter app for periodic productivity check-ins. It asks th
 1. Open the app and go to `Settings`.
 2. Turn on `Enable Check-In Notifications` and choose the reminder interval you want.
 3. Adjust `Quiet Windows` for sleep, work, or school hours.
-4. Turn on `Use Calendar-Aware Reminders` if you want FloTime to read Apple calendars already on the device and any Google calendars you connect directly.
+4. Turn on `Use Calendar-Aware Reminders` if you want clockedin to read Apple calendars already on the device and any Google calendars you connect directly.
 5. Tap `Sign in with Google` if you want to connect Google Calendar through Google’s official iOS sign-in flow.
 6. Choose which calendars should affect quiet-time detection and whether certain events should mute reminders or be suggested as activities afterward.
 7. Go back to `Today` and tap `Log Activity` any time you want to add an entry manually.
@@ -52,7 +52,7 @@ Before Google sign-in can work in your own build, replace these two placeholder 
 
 Use the values from an iOS OAuth client in Google Cloud for this app’s bundle ID. The URL scheme should be the reversed client ID that Google gives you.
 
-Apple calendars already added to the iPhone are still available through EventKit, so FloTime can work with both Apple calendars and a direct Google Calendar connection.
+Apple calendars already added to the iPhone are still available through EventKit, so clockedin can work with both Apple calendars and a direct Google Calendar connection.
 
 ## Important implementation note
 

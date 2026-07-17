@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct FloTimeApp: App {
+struct ClockedInApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var store = ActivityStore()
 

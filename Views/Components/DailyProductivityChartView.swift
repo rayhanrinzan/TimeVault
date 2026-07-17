@@ -12,21 +12,21 @@ struct DailyProductivityChartView: View {
                 y: .value("Rating", point.rating)
             )
             .interpolationMethod(.monotone)
-            .foregroundStyle(FloTimeTheme.primary)
+            .foregroundStyle(ClockedInTheme.primary)
             .lineStyle(StrokeStyle(lineWidth: 4, lineCap: .round))
 
             PointMark(
                 x: .value("Time", point.timestamp),
                 y: .value("Rating", point.rating)
             )
-            .foregroundStyle(FloTimeTheme.primary)
+            .foregroundStyle(ClockedInTheme.primary)
         }
         .chartXScale(domain: chartDomain)
         .chartYScale(domain: 0...10)
         .chartXAxis {
             AxisMarks(values: .stride(by: .hour, count: axisStrideHours)) {
                 AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5))
-                    .foregroundStyle(FloTimeTheme.accent)
+                    .foregroundStyle(ClockedInTheme.accent)
                 AxisValueLabel(format: .dateTime.hour(.defaultDigits(amPM: .abbreviated)))
             }
         }

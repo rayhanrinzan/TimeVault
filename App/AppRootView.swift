@@ -27,17 +27,17 @@ struct AppRootView: View {
                     }
                     .tag(AppTab.settings)
             }
-            .tint(FloTimeTheme.primary)
-            .background(FloTimeTheme.background)
+            .tint(ClockedInTheme.primary)
+            .background(ClockedInTheme.background)
             .sheet(item: draftBinding) { draft in
                 LogEntrySheet(store: store, draft: draft)
             }
-            .onReceive(NotificationCenter.default.publisher(for: .floTimeOpenCheckIn)) { notification in
-                _ = FloTimeNotificationRoute.consumePendingUserInfo()
+            .onReceive(NotificationCenter.default.publisher(for: .clockedInOpenCheckIn)) { notification in
+                _ = ClockedInNotificationRoute.consumePendingUserInfo()
                 handleCheckInNotification(notification.userInfo)
             }
-            .onReceive(NotificationCenter.default.publisher(for: .floTimeOpenEventLog)) { notification in
-                _ = FloTimeNotificationRoute.consumePendingUserInfo()
+            .onReceive(NotificationCenter.default.publisher(for: .clockedInOpenEventLog)) { notification in
+                _ = ClockedInNotificationRoute.consumePendingUserInfo()
                 handleEventNotification(notification.userInfo)
             }
             .task {
@@ -52,7 +52,7 @@ struct AppRootView: View {
             }
 
             if isShowingSplash {
-                FloTimeSplashView()
+                ClockedInSplashView()
                     .transition(.opacity)
                     .zIndex(1)
             }
@@ -72,7 +72,7 @@ struct AppRootView: View {
     }
 
     private func handlePendingNotificationIfNeeded() {
-        guard let userInfo = FloTimeNotificationRoute.consumePendingUserInfo(),
+        guard let userInfo = ClockedInNotificationRoute.consumePendingUserInfo(),
               let type = userInfo["type"] as? String else {
             return
         }
@@ -108,23 +108,17 @@ enum AppTab {
     case settings
 }
 
-private struct FloTimeSplashView: View {
+private struct ClockedInSplashView: View {
     var body: some View {
         ZStack {
             Color.white
                 .ignoresSafeArea()
 
-            VStack(spacing: 14) {
-                Image("FloLogo")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 104, height: 104)
-
-                Text("FloTime")
-                    .font(.system(size: 34, weight: .bold, design: .rounded))
-                    .foregroundStyle(FloTimeTheme.text)
-            }
-            .padding(32)
+            Image("ClockedInWordmark")
+                .resizable()
+                .scaledToFit()
+                .frame(maxWidth: 340)
+                .padding(.horizontal, 32)
         }
     }
 }

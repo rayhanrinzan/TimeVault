@@ -9,7 +9,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     ) -> Bool {
         let center = UNUserNotificationCenter.current()
         center.delegate = self
-        center.setNotificationCategories(FloTimeNotificationRoute.categories)
+        center.setNotificationCategories(ClockedInNotificationRoute.categories)
         return true
     }
 
@@ -24,8 +24,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         _ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse
     ) async {
-        guard response.actionIdentifier != FloTimeNotificationRoute.skipActionID else { return }
-        FloTimeNotificationRoute.post(from: response.notification.request.content.userInfo)
+        guard response.actionIdentifier != ClockedInNotificationRoute.skipActionID else { return }
+        ClockedInNotificationRoute.post(from: response.notification.request.content.userInfo)
     }
 
     func application(

@@ -7,7 +7,7 @@ struct CalendarOverviewView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                FloTimeTheme.background
+                ClockedInTheme.background
                     .ignoresSafeArea()
 
                 ScrollView {
@@ -17,7 +17,7 @@ struct CalendarOverviewView: View {
                             logs: store.logs,
                             isRestDay: { store.isRestDay($0) }
                         )
-                            .floTimeCard()
+                            .clockedInCard()
 
                         selectedDayCard
                     }
@@ -56,19 +56,19 @@ struct CalendarOverviewView: View {
         return VStack(alignment: .leading, spacing: 14) {
             Text(store.selectedDate.formatted(.dateTime.weekday(.wide).month().day()))
                 .font(.title3.weight(.semibold))
-                .foregroundStyle(FloTimeTheme.text)
+                .foregroundStyle(ClockedInTheme.text)
 
             if store.isRestDay(store.selectedDate) {
                 Label("Rest day", systemImage: "bed.double.fill")
                     .font(.headline)
-                    .foregroundStyle(FloTimeTheme.primary)
+                    .foregroundStyle(ClockedInTheme.primary)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)
-                    .background(FloTimeTheme.accent.opacity(0.42))
+                    .background(ClockedInTheme.accent.opacity(0.42))
                     .clipShape(Capsule())
 
-                Text("FloTime treats this date as a rest day, so productivity reminders stay paused.")
-                    .foregroundStyle(FloTimeTheme.mutedText)
+                Text("clockedin treats this date as a rest day, so productivity reminders stay paused.")
+                    .foregroundStyle(ClockedInTheme.mutedText)
             }
 
             if dayLogs.isEmpty {
@@ -77,7 +77,7 @@ struct CalendarOverviewView: View {
                         ? "No entries were logged for this rest day."
                         : "No productivity entries for this day yet."
                 )
-                    .foregroundStyle(FloTimeTheme.mutedText)
+                    .foregroundStyle(ClockedInTheme.mutedText)
                     .padding(.vertical, 18)
             } else {
                 DailyProductivityChartView(points: store.productivityTrend(on: store.selectedDate))
@@ -87,7 +87,7 @@ struct CalendarOverviewView: View {
                 }
             }
         }
-        .floTimeCard()
+        .clockedInCard()
     }
 
     private var bindableDate: Binding<Date> {
@@ -101,10 +101,10 @@ struct CalendarOverviewView: View {
         HStack(alignment: .top, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(log.note)
-                    .foregroundStyle(FloTimeTheme.text)
+                    .foregroundStyle(ClockedInTheme.text)
                 Text(log.timestamp.formatted(date: .omitted, time: .shortened))
                     .font(.caption)
-                    .foregroundStyle(FloTimeTheme.mutedText)
+                    .foregroundStyle(ClockedInTheme.mutedText)
             }
 
             Spacer()
@@ -121,7 +121,7 @@ struct CalendarOverviewView: View {
                 } label: {
                     Image(systemName: "ellipsis.circle")
                         .font(.title3)
-                        .foregroundStyle(FloTimeTheme.mutedText)
+                        .foregroundStyle(ClockedInTheme.mutedText)
                 }
             }
         }

@@ -22,7 +22,7 @@ struct LogEntrySheet: View {
             Form {
                 Section {
                     Text(draft.prompt)
-                        .foregroundStyle(FloTimeTheme.text)
+                        .foregroundStyle(ClockedInTheme.text)
                 }
 
                 Section("What were you up to?") {
@@ -42,7 +42,7 @@ struct LogEntrySheet: View {
                             get: { Double(rating) },
                             set: { rating = Int($0.rounded()) }
                         ), in: 1...10, step: 1)
-                        .tint(FloTimeTheme.primary)
+                        .tint(ClockedInTheme.primary)
                     }
                 }
 
@@ -51,7 +51,7 @@ struct LogEntrySheet: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(FloTimeTheme.background)
+            .background(ClockedInTheme.background)
             .navigationTitle(draft.title)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

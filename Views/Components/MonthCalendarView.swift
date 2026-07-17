@@ -18,7 +18,7 @@ struct MonthCalendarView: View {
                 ForEach(Calendar.current.shortWeekdaySymbols, id: \.self) { symbol in
                     Text(symbol.uppercased())
                         .font(.caption2.weight(.bold))
-                        .foregroundStyle(FloTimeTheme.mutedText)
+                        .foregroundStyle(ClockedInTheme.mutedText)
                 }
 
                 ForEach(monthDates, id: \.self) { date in
@@ -45,14 +45,14 @@ struct MonthCalendarView: View {
                 shiftMonth(by: -1)
             } label: {
                 Image(systemName: "chevron.left")
-                    .foregroundStyle(FloTimeTheme.primary)
+                    .foregroundStyle(ClockedInTheme.primary)
             }
 
             Spacer()
 
             Text(displayedMonth.formatted(.dateTime.month(.wide).year()))
                 .font(.title3.weight(.semibold))
-                .foregroundStyle(FloTimeTheme.text)
+                .foregroundStyle(ClockedInTheme.text)
 
             Spacer()
 
@@ -60,7 +60,7 @@ struct MonthCalendarView: View {
                 shiftMonth(by: 1)
             } label: {
                 Image(systemName: "chevron.right")
-                    .foregroundStyle(FloTimeTheme.primary)
+                    .foregroundStyle(ClockedInTheme.primary)
             }
         }
     }
@@ -106,7 +106,7 @@ struct MonthCalendarView: View {
 
                 Text("\(Calendar.current.component(.day, from: date))")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(isSelected ? .white : FloTimeTheme.text)
+                    .foregroundStyle(isSelected ? .white : ClockedInTheme.text)
                     .fixedSize()
                     .padding(.leading, 8)
                     .padding(.top, 7)
@@ -115,14 +115,14 @@ struct MonthCalendarView: View {
                 if isRestDay {
                     Image(systemName: "bed.double.fill")
                         .font(.caption2.weight(.bold))
-                        .foregroundStyle(isSelected ? .white : FloTimeTheme.primary)
+                        .foregroundStyle(isSelected ? .white : ClockedInTheme.primary)
                         .padding(6)
                 }
             }
             .overlay(alignment: .bottomLeading) {
                 if isRestDay {
                     Circle()
-                        .fill(isSelected ? Color.white.opacity(0.9) : FloTimeTheme.primary)
+                        .fill(isSelected ? Color.white.opacity(0.9) : ClockedInTheme.primary)
                         .frame(width: 7, height: 7)
                         .padding(.leading, 8)
                         .padding(.bottom, 7)
@@ -130,7 +130,7 @@ struct MonthCalendarView: View {
             }
             .overlay {
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .stroke(isRestDay && !isSelected ? FloTimeTheme.primary.opacity(0.55) : .clear, lineWidth: 1.5)
+                    .stroke(isRestDay && !isSelected ? ClockedInTheme.primary.opacity(0.55) : .clear, lineWidth: 1.5)
             }
             .frame(height: 44)
         }
@@ -149,13 +149,13 @@ struct MonthCalendarView: View {
 
     private func backgroundColor(isSelected: Bool, average: Double, isRestDay: Bool) -> Color {
         if isSelected {
-            return FloTimeTheme.primary
+            return ClockedInTheme.primary
         }
 
         if isRestDay {
-            return FloTimeTheme.accent.opacity(0.48)
+            return ClockedInTheme.accent.opacity(0.48)
         }
 
-        return FloTimeTheme.primary.opacity(max(0.08, average / 15))
+        return ClockedInTheme.primary.opacity(max(0.08, average / 15))
     }
 }

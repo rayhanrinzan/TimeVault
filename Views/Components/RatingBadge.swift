@@ -15,8 +15,8 @@ struct RatingBadge: View {
 
     private var color: Color {
         switch rating {
-        case 8...10: return FloTimeTheme.primary
-        case 5...7: return FloTimeTheme.secondary
+        case 8...10: return ClockedInTheme.primary
+        case 5...7: return ClockedInTheme.secondary
         default: return Color.gray.opacity(0.7)
         }
     }

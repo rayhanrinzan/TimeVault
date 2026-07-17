@@ -10,7 +10,7 @@ struct TodayDashboardView: View {
         NavigationStack {
             ZStack {
                 LinearGradient(
-                    colors: [FloTimeTheme.background, FloTimeTheme.accent.opacity(0.35)],
+                    colors: [ClockedInTheme.background, ClockedInTheme.accent.opacity(0.35)],
                     startPoint: .top,
                     endPoint: .bottom
                 )
@@ -56,10 +56,10 @@ struct TodayDashboardView: View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Build a clearer picture of your day.")
                 .font(.system(size: 30, weight: .bold, design: .rounded))
-                .foregroundStyle(FloTimeTheme.text)
+                .foregroundStyle(ClockedInTheme.text)
 
-            Text("FloTime checks in on your time, captures a quick rating, and turns the day into a visual story.")
-                .foregroundStyle(FloTimeTheme.mutedText)
+            Text("clockedin checks in on your time, captures a quick rating, and turns the day into a visual story.")
+                .foregroundStyle(ClockedInTheme.mutedText)
 
             HStack(spacing: 12) {
                 metric(title: "Interval", value: "\(store.settings.promptIntervalMinutes) min")
@@ -73,16 +73,16 @@ struct TodayDashboardView: View {
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
-            .tint(FloTimeTheme.primary)
+            .tint(ClockedInTheme.primary)
         }
-        .floTimeCard()
+        .clockedInCard()
     }
 
     private var chartCard: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Today's Productivity")
                 .font(.title3.weight(.semibold))
-                .foregroundStyle(FloTimeTheme.text)
+                .foregroundStyle(ClockedInTheme.text)
 
             if store.productivityTrend(on: .now).isEmpty {
                 emptyState("Once you add a few check-ins, your productivity trend will appear here.")
@@ -90,7 +90,7 @@ struct TodayDashboardView: View {
                 DailyProductivityChartView(points: store.productivityTrend(on: .now))
             }
         }
-        .floTimeCard()
+        .clockedInCard()
     }
 
     private var latestLogsCard: some View {
@@ -98,7 +98,7 @@ struct TodayDashboardView: View {
             if todayLogs.isEmpty {
                 Text("Latest Check-Ins")
                     .font(.title3.weight(.semibold))
-                    .foregroundStyle(FloTimeTheme.text)
+                    .foregroundStyle(ClockedInTheme.text)
 
                 emptyState("No recent check-ins.")
             } else {
@@ -113,31 +113,31 @@ struct TodayDashboardView: View {
                     HStack {
                         Text("Latest Check-Ins")
                             .font(.title3.weight(.semibold))
-                            .foregroundStyle(FloTimeTheme.text)
+                            .foregroundStyle(ClockedInTheme.text)
                         Spacer()
                         Text("\(todayLogs.count)")
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(FloTimeTheme.mutedText)
+                            .foregroundStyle(ClockedInTheme.mutedText)
                     }
                 }
-                .tint(FloTimeTheme.primary)
+                .tint(ClockedInTheme.primary)
             }
         }
-        .floTimeCard()
+        .clockedInCard()
     }
 
     private var restDayCard: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(isRestDayToday ? "Rest day is on." : "Need a lighter day?")
                 .font(.title3.weight(.semibold))
-                .foregroundStyle(FloTimeTheme.text)
+                .foregroundStyle(ClockedInTheme.text)
 
             Text(
                 isRestDayToday
-                    ? "FloTime will pause check-ins and event follow-ups for the rest of today."
-                    : "Mark today as a rest day when you need a break. FloTime will pause productivity reminders until tomorrow."
+                    ? "clockedin will pause check-ins and event follow-ups for the rest of today."
+                    : "Mark today as a rest day when you need a break. clockedin will pause productivity reminders until tomorrow."
             )
-            .foregroundStyle(FloTimeTheme.mutedText)
+            .foregroundStyle(ClockedInTheme.mutedText)
 
             Button {
                 Task {
@@ -152,29 +152,29 @@ struct TodayDashboardView: View {
                 .frame(maxWidth: .infinity)
             }
             .buttonStyle(.bordered)
-            .tint(FloTimeTheme.primary)
+            .tint(ClockedInTheme.primary)
         }
-        .floTimeCard()
+        .clockedInCard()
     }
 
     private func metric(title: String, value: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.caption.weight(.medium))
-                .foregroundStyle(FloTimeTheme.mutedText)
+                .foregroundStyle(ClockedInTheme.mutedText)
             Text(value)
                 .font(.headline.weight(.semibold))
-                .foregroundStyle(FloTimeTheme.text)
+                .foregroundStyle(ClockedInTheme.text)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
-        .background(FloTimeTheme.accent.opacity(0.38))
+        .background(ClockedInTheme.accent.opacity(0.38))
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
     private func emptyState(_ message: String) -> some View {
         Text(message)
-            .foregroundStyle(FloTimeTheme.mutedText)
+            .foregroundStyle(ClockedInTheme.mutedText)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.vertical, 20)
     }
@@ -183,10 +183,10 @@ struct TodayDashboardView: View {
         HStack(alignment: .top, spacing: 12) {
             VStack(alignment: .leading, spacing: 6) {
                 Text(log.note)
-                    .foregroundStyle(FloTimeTheme.text)
+                    .foregroundStyle(ClockedInTheme.text)
                 Text(log.timestamp.formatted(date: .omitted, time: .shortened))
                     .font(.caption)
-                    .foregroundStyle(FloTimeTheme.mutedText)
+                    .foregroundStyle(ClockedInTheme.mutedText)
             }
 
             Spacer()
@@ -203,7 +203,7 @@ struct TodayDashboardView: View {
                 } label: {
                     Image(systemName: "ellipsis.circle")
                         .font(.title3)
-                        .foregroundStyle(FloTimeTheme.mutedText)
+                        .foregroundStyle(ClockedInTheme.mutedText)
                 }
             }
         }

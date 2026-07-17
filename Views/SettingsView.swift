@@ -12,7 +12,7 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                FloTimeTheme.background
+                ClockedInTheme.background
                     .ignoresSafeArea()
 
                 ScrollView {
@@ -41,14 +41,14 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 14) {
             Toggle(isOn: notificationBinding) {
                 Text("Enable Check-In Notifications")
-                    .foregroundStyle(FloTimeTheme.text)
+                    .foregroundStyle(ClockedInTheme.text)
             }
-            .tint(FloTimeTheme.primary)
+            .tint(ClockedInTheme.primary)
 
             VStack(alignment: .leading, spacing: 8) {
                 Text("Reminder Interval")
                     .font(.headline)
-                    .foregroundStyle(FloTimeTheme.text)
+                    .foregroundStyle(ClockedInTheme.text)
 
                 Picker("Reminder Interval", selection: intervalBinding) {
                     ForEach([15, 30, 45, 60, 90, 120], id: \.self) { minutes in
@@ -58,14 +58,14 @@ struct SettingsView: View {
                 .pickerStyle(.segmented)
             }
         }
-        .floTimeCard()
+        .clockedInCard()
     }
 
     private var quietHoursCard: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Quiet Windows")
                 .font(.headline)
-                .foregroundStyle(FloTimeTheme.text)
+                .foregroundStyle(ClockedInTheme.text)
 
             ForEach(store.settings.quietWindows) { window in
                 QuietWindowEditor(
@@ -78,50 +78,50 @@ struct SettingsView: View {
                 )
             }
         }
-        .floTimeCard()
+        .clockedInCard()
     }
 
     private var calendarCard: some View {
         VStack(alignment: .leading, spacing: 14) {
             Toggle(isOn: calendarSyncBinding) {
                 Text("Use Calendar-Aware Reminders")
-                    .foregroundStyle(FloTimeTheme.text)
+                    .foregroundStyle(ClockedInTheme.text)
             }
-            .tint(FloTimeTheme.primary)
+            .tint(ClockedInTheme.primary)
 
             Text(calendarStatusText)
                 .font(.caption)
-                .foregroundStyle(FloTimeTheme.mutedText)
+                .foregroundStyle(ClockedInTheme.mutedText)
 
             VStack(alignment: .leading, spacing: 10) {
                 Text("Google Calendar")
                     .font(.headline)
-                    .foregroundStyle(FloTimeTheme.text)
+                    .foregroundStyle(ClockedInTheme.text)
 
                 Text(googleStatusText)
                     .font(.caption)
-                    .foregroundStyle(FloTimeTheme.mutedText)
+                    .foregroundStyle(ClockedInTheme.mutedText)
 
                 if let googleSetupIssue {
                     VStack(alignment: .leading, spacing: 8) {
                         Label("Google setup still needs one step", systemImage: "exclamationmark.triangle.fill")
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(ClockedInTheme.primary)
 
                         Text(googleSetupIssue)
                             .font(.caption)
-                            .foregroundStyle(FloTimeTheme.text)
+                            .foregroundStyle(ClockedInTheme.text)
 
-                        Text("Fastest fix: add your Google iOS OAuth `GoogleService-Info.plist` file to the FloTime target, then make sure the reversed client ID is also listed under `CFBundleURLSchemes` in Info.plist.")
+                        Text("Fastest fix: add your Google iOS OAuth `GoogleService-Info.plist` file to the clockedin target, then make sure the reversed client ID is also listed under `CFBundleURLSchemes` in Info.plist.")
                             .font(.caption)
-                            .foregroundStyle(FloTimeTheme.mutedText)
+                            .foregroundStyle(ClockedInTheme.mutedText)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(12)
                     .background(Color.white.opacity(0.92))
                     .overlay {
                         RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .stroke(Color.orange.opacity(0.35), lineWidth: 1)
+                            .stroke(ClockedInTheme.primary.opacity(0.35), lineWidth: 1)
                     }
                     .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
@@ -129,26 +129,26 @@ struct SettingsView: View {
                 googleButtons
             }
             .padding(14)
-            .background(FloTimeTheme.accent.opacity(0.20))
+            .background(ClockedInTheme.accent.opacity(0.20))
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
 
             if store.settings.calendarSyncEnabled && hasAvailableCalendarSources {
                 Toggle(isOn: suppressDuringEventBinding) {
                     Text("Mute During Selected Events")
-                        .foregroundStyle(FloTimeTheme.text)
+                        .foregroundStyle(ClockedInTheme.text)
                 }
-                .tint(FloTimeTheme.primary)
+                .tint(ClockedInTheme.primary)
 
                 Toggle(isOn: promptAfterEventBinding) {
                     Text("Prompt to Log After Selected Events")
-                        .foregroundStyle(FloTimeTheme.text)
+                        .foregroundStyle(ClockedInTheme.text)
                 }
-                .tint(FloTimeTheme.primary)
+                .tint(ClockedInTheme.primary)
 
                 if store.availableCalendars.isEmpty {
                     Text("No synced calendars were detected yet.")
                         .font(.caption)
-                        .foregroundStyle(FloTimeTheme.mutedText)
+                        .foregroundStyle(ClockedInTheme.mutedText)
                 } else {
                     calendarProviderSection(
                         title: "Google Calendars",
@@ -172,13 +172,13 @@ struct SettingsView: View {
                 if store.upcomingEvents.isEmpty {
                     Text("Upcoming events from your selected calendars will appear here.")
                         .font(.caption)
-                        .foregroundStyle(FloTimeTheme.mutedText)
+                        .foregroundStyle(ClockedInTheme.mutedText)
                 } else {
                     upcomingEventsSection
                 }
             }
         }
-        .floTimeCard()
+        .clockedInCard()
     }
 
     private var upcomingEventsSection: some View {
@@ -211,18 +211,18 @@ struct SettingsView: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(group.title)
                                     .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(FloTimeTheme.text)
+                                    .foregroundStyle(ClockedInTheme.text)
                                 Text(group.subtitle)
                                     .font(.caption)
-                                    .foregroundStyle(FloTimeTheme.mutedText)
+                                    .foregroundStyle(ClockedInTheme.mutedText)
                             }
                             Spacer()
                             Text("\(group.events.count)")
                                 .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(FloTimeTheme.mutedText)
+                                .foregroundStyle(ClockedInTheme.mutedText)
                         }
                     }
-                    .tint(FloTimeTheme.primary)
+                    .tint(ClockedInTheme.primary)
                 }
             }
             .padding(.top, 8)
@@ -230,14 +230,14 @@ struct SettingsView: View {
             HStack {
                 Text("Choose Event Behavior")
                     .font(.headline)
-                    .foregroundStyle(FloTimeTheme.text)
+                    .foregroundStyle(ClockedInTheme.text)
                 Spacer()
                 Text("\(store.upcomingEvents.count)")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(FloTimeTheme.mutedText)
+                    .foregroundStyle(ClockedInTheme.mutedText)
             }
         }
-        .tint(FloTimeTheme.primary)
+        .tint(ClockedInTheme.primary)
     }
 
     private var googleButtons: some View {
@@ -274,7 +274,7 @@ struct SettingsView: View {
                 .frame(maxWidth: .infinity)
         }
         .buttonStyle(.borderedProminent)
-        .tint(FloTimeTheme.primary)
+        .tint(ClockedInTheme.primary)
         .disabled(isConnectingGoogle)
     }
 
@@ -304,13 +304,13 @@ struct SettingsView: View {
             Toggle(isOn: isEnabled) {
                 Text(title)
                     .font(.headline)
-                    .foregroundStyle(FloTimeTheme.text)
+                    .foregroundStyle(ClockedInTheme.text)
             }
-            .tint(FloTimeTheme.primary)
+            .tint(ClockedInTheme.primary)
 
             Text(description)
                 .font(.caption)
-                .foregroundStyle(FloTimeTheme.mutedText)
+                .foregroundStyle(ClockedInTheme.mutedText)
 
             if !calendars.isEmpty {
                 DisclosureGroup(isExpanded: isExpanded) {
@@ -332,15 +332,15 @@ struct SettingsView: View {
                     HStack {
                         Text("\(calendars.count) calendars")
                             .font(.subheadline.weight(.medium))
-                            .foregroundStyle(FloTimeTheme.text)
+                            .foregroundStyle(ClockedInTheme.text)
                         Spacer()
                     }
                 }
-                .tint(FloTimeTheme.primary)
+                .tint(ClockedInTheme.primary)
             }
         }
         .padding(14)
-        .background(FloTimeTheme.accent.opacity(0.16))
+        .background(ClockedInTheme.accent.opacity(0.16))
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
@@ -423,12 +423,12 @@ struct SettingsView: View {
 
     private var calendarStatusText: String {
         if !store.settings.calendarSyncEnabled {
-            return "Turn this on if you want FloTime to mute reminders during events and ask whether to log them after they end."
+            return "Turn this on if you want clockedin to mute reminders during events and ask whether to log them after they end."
         }
 
         switch store.calendarPermissionState {
         case .unknown:
-            return "FloTime can use Apple calendars already on your iPhone, plus a direct Google Calendar login if you connect one below."
+            return "clockedin can use Apple calendars already on your iPhone, plus a direct Google Calendar login if you connect one below."
         case .authorized:
             return "Apple calendar access is on. You can also connect Google directly below."
         case .denied:
@@ -545,7 +545,7 @@ struct QuietWindowEditor: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Toggle(draft.name, isOn: $draft.isEnabled)
-                .tint(FloTimeTheme.primary)
+                .tint(ClockedInTheme.primary)
 
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .top, spacing: 12) {
@@ -560,7 +560,7 @@ struct QuietWindowEditor: View {
             }
         }
         .padding(14)
-        .background(FloTimeTheme.accent.opacity(0.26))
+        .background(ClockedInTheme.accent.opacity(0.26))
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .onChange(of: draft) { _, updated in
             onChange(updated)
@@ -571,7 +571,7 @@ struct QuietWindowEditor: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(FloTimeTheme.mutedText)
+                .foregroundStyle(ClockedInTheme.mutedText)
 
             DatePicker(
                 title,
@@ -634,11 +634,11 @@ struct EventPreferenceRow: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(event.title)
                         .font(.headline)
-                        .foregroundStyle(FloTimeTheme.text)
+                        .foregroundStyle(ClockedInTheme.text)
 
                     Text("\(event.provider.displayName) • \(event.calendarTitle)")
                         .font(.caption.weight(.medium))
-                        .foregroundStyle(FloTimeTheme.mutedText)
+                        .foregroundStyle(ClockedInTheme.mutedText)
                 }
 
                 Spacer()
@@ -646,15 +646,15 @@ struct EventPreferenceRow: View {
 
             Text("\(event.startDate.formatted(date: .omitted, time: .shortened)) - \(event.endDate.formatted(date: .omitted, time: .shortened))")
                 .font(.caption)
-                .foregroundStyle(FloTimeTheme.mutedText)
+                .foregroundStyle(ClockedInTheme.mutedText)
 
             Toggle("Do not disturb during this event", isOn: $muteDuringEvent)
-                .tint(FloTimeTheme.primary)
+                .tint(ClockedInTheme.primary)
             Toggle("Ask to log after it ends", isOn: $promptToLogAfter)
-                .tint(FloTimeTheme.primary)
+                .tint(ClockedInTheme.primary)
         }
         .padding(14)
-        .background(FloTimeTheme.accent.opacity(0.24))
+        .background(ClockedInTheme.accent.opacity(0.24))
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .onChange(of: muteDuringEvent) { _, updated in
             onChange(updated, promptToLogAfter)
@@ -675,17 +675,17 @@ struct CalendarSelectionRow: View {
         Toggle(isOn: Binding(get: { isSelected }, set: onChange)) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(calendar.title)
-                    .foregroundStyle(FloTimeTheme.text)
+                    .foregroundStyle(ClockedInTheme.text)
                 Text(calendar.sourceTitle)
                     .font(.caption)
-                    .foregroundStyle(FloTimeTheme.mutedText)
+                    .foregroundStyle(ClockedInTheme.mutedText)
             }
         }
-        .tint(FloTimeTheme.primary)
+        .tint(ClockedInTheme.primary)
         .disabled(!isEnabled)
         .opacity(isEnabled ? 1 : 0.55)
         .padding(14)
-        .background(FloTimeTheme.accent.opacity(0.24))
+        .background(ClockedInTheme.accent.opacity(0.24))
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 }

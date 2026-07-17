@@ -1,11 +1,11 @@
 import Foundation
 import UserNotifications
 
-enum FloTimeNotificationRoute {
-    static let checkInCategoryID = "FLOTIME_CHECKIN"
-    static let eventCategoryID = "FLOTIME_EVENT_FOLLOWUP"
-    static let openActionID = "FLOTIME_OPEN_LOG"
-    static let skipActionID = "FLOTIME_SKIP"
+enum ClockedInNotificationRoute {
+    static let checkInCategoryID = "CLOCKEDIN_CHECKIN"
+    static let eventCategoryID = "CLOCKEDIN_EVENT_FOLLOWUP"
+    static let openActionID = "CLOCKEDIN_OPEN_LOG"
+    static let skipActionID = "CLOCKEDIN_SKIP"
     private static var pendingUserInfo: [AnyHashable: Any]?
 
     static var categories: Set<UNNotificationCategory> {
@@ -44,14 +44,14 @@ enum FloTimeNotificationRoute {
         switch type {
         case "checkin":
             notificationCenter.post(
-                name: .floTimeOpenCheckIn,
+                name: .clockedInOpenCheckIn,
                 object: nil,
                 userInfo: userInfo
             )
 
         case "eventFollowup":
             notificationCenter.post(
-                name: .floTimeOpenEventLog,
+                name: .clockedInOpenEventLog,
                 object: nil,
                 userInfo: userInfo
             )
@@ -69,6 +69,6 @@ enum FloTimeNotificationRoute {
 }
 
 extension Notification.Name {
-    static let floTimeOpenCheckIn = Notification.Name("floTimeOpenCheckIn")
-    static let floTimeOpenEventLog = Notification.Name("floTimeOpenEventLog")
+    static let clockedInOpenCheckIn = Notification.Name("clockedInOpenCheckIn")
+    static let clockedInOpenEventLog = Notification.Name("clockedInOpenEventLog")
 }

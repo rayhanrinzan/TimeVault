@@ -13,8 +13,8 @@ final class ActivityStore: ObservableObject {
     @Published var draftLogEntry: DraftLogEntry?
 
     private let storage = UserDefaults.standard
-    private let logsKey = "flotime.logs"
-    private let settingsKey = "flotime.settings"
+    private let logsKey = "clockedin.logs"
+    private let settingsKey = "clockedin.settings"
     private let scheduler = NotificationScheduler()
     private let calendarService = CalendarService()
     private let googleOAuthService = GoogleOAuthService()

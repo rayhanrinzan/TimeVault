@@ -28,11 +28,11 @@ enum GoogleOAuthError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .missingClientID:
-            return "Google sign-in is not configured yet. Add GoogleService-Info.plist to the FloTime target or set GIDClientID in Info.plist."
+            return "Google sign-in is not configured yet. Add GoogleService-Info.plist to the clockedin target or set GIDClientID in Info.plist."
         case .missingCallbackScheme:
-            return "FloTime still needs the reversed Google client ID URL scheme in Info.plist."
+            return "clockedin still needs the reversed Google client ID URL scheme in Info.plist."
         case .missingCalendarScope:
-            return "FloTime still needs permission to read your Google Calendar."
+            return "clockedin still needs permission to read your Google Calendar."
         case .notSignedIn:
             return "Sign in with Google first."
         case .invalidResponse:
@@ -40,7 +40,7 @@ enum GoogleOAuthError: LocalizedError {
         case .tokenExchangeFailed(let message):
             return message
         case .presentationContextUnavailable:
-            return "FloTime couldn't find a screen to present Google sign-in."
+            return "clockedin couldn't find a screen to present Google sign-in."
         }
     }
 }

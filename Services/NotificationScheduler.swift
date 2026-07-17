@@ -20,10 +20,10 @@ final class NotificationScheduler {
         let plannedDates = nextPromptDates(settings: settings, events: events, from: .now, maximumCount: 48)
         for (index, date) in plannedDates.enumerated() {
             let content = UNMutableNotificationContent()
-            content.title = "FloTime Check-In"
+            content.title = "clockedin Check-In"
             content.body = "What have you been up to in the last \(intervalDescription(minutes: settings.promptIntervalMinutes))?"
             content.sound = .default
-            content.categoryIdentifier = FloTimeNotificationRoute.checkInCategoryID
+            content.categoryIdentifier = ClockedInNotificationRoute.checkInCategoryID
             content.userInfo = [
                 "type": "checkin",
                 "intervalMinutes": settings.promptIntervalMinutes
@@ -50,7 +50,7 @@ final class NotificationScheduler {
             content.title = "Log This Event?"
             content.body = "\"\(event.title)\" just ended. Want to save it as an activity?"
             content.sound = .default
-            content.categoryIdentifier = FloTimeNotificationRoute.eventCategoryID
+            content.categoryIdentifier = ClockedInNotificationRoute.eventCategoryID
             content.userInfo = [
                 "type": "eventFollowup",
                 "eventID": event.id,
